@@ -1,0 +1,134 @@
+{
+  "collections": [
+    {
+      "name": "programs",
+      "note": "Main collection for property development programs",
+      "fields": [
+        {"field":"id","type":"integer","primary":true},
+        {"field":"title","type":"string","required":true},
+        {"field":"title_slug","type":"string","required":true},
+        {"field":"description","type":"text"},
+        {"field":"URL","type":"string","note":"Original source URL, used to detect duplicates"},
+        {"field":"status","type":"string","note":"e.g. published"},
+        {"field":"pricefrom","type":"float"},
+        {"field":"coordinates","type":"json","note":"GeoJSON-like { type: 'Point', coordinates:[lng,lat] }"},
+        {"field":"delivery_year","type":"integer"},
+        {"field":"delivery_trimester","type":"integer"},
+        {"field":"badges","type":"string"},
+
+        {"field":"location","type":"relation","relation":"locations","relation_type":"many-to-one","note":"program.location -> locations.id"},
+
+        {"field":"images","type":"files","note":"many-to-many / directus_files relation"},
+
+        {"field":"properties","type":"relation","relation":"properties","relation_type":"one-to-many","note":"properties.program -> programs.id"},
+
+        {"field":"taxations","type":"relation","relation":"taxations","relation_type":"many-to-many","note":"program.taxations -> taxations (junction)"}
+      ]
+    },
+
+    {
+      "name": "properties",
+      "note": "Individual units / apartments / houses linked to a program",
+      "fields": [
+        {"field":"id","type":"integer","primary":true},
+        {"field":"program","type":"relation","relation":"programs","relation_type":"many-to-one"},
+        {"field":"title","type":"string"},
+        {"field":"description","type":"text"},
+        {"field":"type","type":"string"},
+        {"field":"typology","type":"integer"},
+        {"field":"property_status","type":"string","note":"e.g. '1'=available, '2'=reserved"},
+        {"field":"living_area","type":"float"},
+        {"field":"floor","type":"integer"},
+        {"field":"price","type":"float"},
+        {"field":"images","type":"files"}
+      ]
+    },
+
+    {
+      "name": "locations",
+      "note": "City/commune entries used to group programs",
+      "fields": [
+        {"field":"id","type":"integer","primary":true},
+        {"field":"city","type":"string","required":true},
+        {"field":"city_slug","type":"string"},
+        {"field":"zipcode","type":"string"},
+        {"field":"insee","type":"string"},
+        {"field":"department","type":"relation","relation":"departments","relation_type":"many-to-one"},
+        {"field":"programs","type":"relation","relation":"programs","relation_type":"one-to-many"}
+      ]
+    },
+
+    {
+      "name": "departments",
+      "note": "French departments (used by locations)",
+      "fields": [
+        {"field":"id","type":"integer","primary":true},
+        {"field":"name","type":"string"},
+        {"field":"name_slug","type":"string"},
+        {"field":"code","type":"string"}
+      ]
+    },
+
+    {
+      "name": "taxations",
+      "note": "Taxation types (Pinel, LMNP...)",
+      "fields": [
+        {"field":"id","type":"integer","primary":true},
+        {"field":"name","type":"string"}
+      ]
+    },
+
+    {
+      "name": "partners",
+      "note": "Partners / sponsors",
+      "fields": [
+        {"field":"id","type":"integer","primary":true},
+        {"field":"name","type":"string"},
+        {"field":"logo","type":"files","note":"relation to directus_files"}
+      ]
+    },
+
+    {
+      "name": "articles",
+      "note": "Blog / news articles",
+      "fields": [
+        {"field":"id","type":"integer","primary":true},
+        {"field":"title","type":"string"},
+        {"field":"title_slug","type":"string"},
+        {"field":"category","type":"relation","relation":"articles_categories","relation_type":"many-to-one"},
+        {"field":"image","type":"files"},
+        {"field":"preview","type":"string"},
+        {"field":"body","type":"text"},
+        {"field":"date_created","type":"datetime"}
+      ]
+    },
+
+    {
+      "name": "articles_categories",
+      "fields": [
+        {"field":"id","type":"integer","primary":true},
+        {"field":"name","type":"string"},
+        {"field":"name_slug","type":"string"},
+        {"field":"articles","type":"relation","relation":"articles","relation_type":"one-to-many"}
+      ]
+    },
+
+    {
+      "name": "contacts",
+      "note": "Contact form submissions",
+      "fields": [
+        {"field":"id","type":"integer","primary":true},
+        {"field":"name","type":"string"},
+        {"field":"email","type":"string"},
+        {"field":"phone","type":"string"},
+        {"field":"budget","type":"float"},
+        {"field":"source","type":"string"},
+        {"field":"usage","type":"string"},
+        {"field":"program","type":"relation","relation":"programs","relation_type":"many-to-one"},
+        {"field":"comment","type":"text"},
+        {"field":"location","type":"string"}
+      ]
+    }
+
+  ]
+}
